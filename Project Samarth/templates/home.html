@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Project Samarth — Rainfall Q&A</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <main
+      class="app"
+      style="height: 100vh; align-items: center; justify-content: flex-start"
+    >
+      <header
+        class="app-header"
+        style="width: 100%; max-width: 920px; margin: 20px auto"
+      >
+        <div class="header-top">
+          <div class="title">Project Samarth</div>
+          <span class="badge">made by aryanpc79!</span>
+        </div>
+        <div class="subtitle">
+          An offline Q&amp;A chatbot for 2019 district rainfall data
+          (Maharashtra, Karnataka, and other states present in the CSV)
+        </div>
+      </header>
+
+      <section
+        style="
+          max-width: 920px;
+          margin: 16px auto;
+          padding: 18px;
+          border-radius: 12px;
+          background: linear-gradient(180deg, #0b1224, #0f172a);
+          border: 1px solid rgba(255, 255, 255, 0.02);
+        "
+      >
+        <h2 style="margin-top: 0; color: var(--text)">About this project</h2>
+        <p style="color: var(--muted)">
+          Project Samarth is a small Flask application that lets you ask
+          natural-language questions about district-level rainfall for 2019. It
+          uses a local CSV file as the single source of truth and responds with
+          computed answers (averages, top/bottom districts, district-specific
+          totals) — no external AI services required.
+        </p>
+
+        <h3 style="color: var(--text)">Core features</h3>
+        <ul style="color: var(--muted); line-height: 1.6">
+          <li>
+            Keyword-based natural language parsing (average, highest, lowest,
+            top N, district queries)
+          </li>
+          <li>Backend: Flask + pandas reads and analyzes the CSV on startup</li>
+          <li>
+            Frontend: modern chat UI (HTML/CSS/JS) with optional Chart.js bar
+            charts for top/lowest lists
+          </li>
+          <li>
+            Lightweight and runs completely locally: python app.py → open
+            <code>http://127.0.0.1:5000/</code>
+          </li>
+        </ul>
+
+        <h3 style="color: var(--text)">Example questions you can try</h3>
+        <ul style="color: var(--muted); line-height: 1.6">
+          <li>What is the average rainfall in Maharashtra?</li>
+          <li>Which district had the highest rainfall in Karnataka?</li>
+          <li>Top 5 districts with lowest rainfall in Maharashtra</li>
+          <li>Rainfall in Pune</li>
+        </ul>
+
+        <p style="margin-top: 14px; color: var(--muted)">
+          Dataset: <strong>rainfall_by_districts_2019.csv</strong> (IMD /
+          data.gov.in). The app shows a source note with each answer.
+        </p>
+
+        <div
+          style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap"
+        >
+          <a
+            href="{{ url_for('chat') }}"
+            class="button"
+            style="
+              display: inline-block;
+              padding: 12px 18px;
+              border-radius: 10px;
+              background: linear-gradient(
+                90deg,
+                var(--accent),
+                var(--accent-600)
+              );
+              color: white;
+              text-decoration: none;
+            "
+            >Chat with bot</a
+          >
+          <a
+            href="/"
+            class="button"
+            style="
+              display: inline-block;
+              padding: 12px 18px;
+              border-radius: 10px;
+              border: 1px solid var(--border);
+              color: var(--text);
+              text-decoration: none;
+              background: transparent;
+            "
+            >Refresh</a
+          >
+        </div>
+      </section>
+
+      <footer
+        style="
+          margin-top: auto;
+          padding: 14px;
+          color: var(--muted);
+          text-align: center;
+          width: 100%;
+        "
+      >
+        <small
+          >Built with Flask and pandas • Local CSV data •
+          <span style="color: var(--muted)">{{ request.host }}</span></small
+        >
+      </footer>
+    </main>
+  </body>
+</html>
